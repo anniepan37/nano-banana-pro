@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Pro 錦囊妙計：資訊圖表生成的工程化方法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+        html {
+            /* 讓整體字型等比變大 */
+            font-size: 17.5px;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            filter: blur(1px);
+        }
+
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .course-bg {
+            background-color: #fdf8f4;
+        }
+
+        .video-content {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .watch-time-input::placeholder {
+            color: #cbd5e1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Section 1: 導覽列 -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="logo.svg" alt="Logo" class="h-10">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 2: 主視覺區 -->
+    <header class="hero-bg text-white py-32 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <div class="absolute top-1/4 -left-20 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs font-black px-4 py-1.5 rounded-full mb-8 tracking-widest uppercase">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                </span>
+                Premium Recording Course
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-black mb-8 leading-[1.1] tracking-tight">
+                Nano Banana Pro <span class="hero-gradient-text">錦囊妙計</span><br>
+                <span class="text-slate-100">資訊圖表生成的工程化方法</span>
+            </h1>
+
+            <p class="text-slate-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-12">
+                這不是一堂設計課，這是一堂專為資訊工作者打造的「圖表生產力重構課」。<br>
+                讓 AI 成為你隨手拈來的工程製圖師。
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#course-intro"
+                    class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-2xl transition duration-300 shadow-lg shadow-orange-500/20 flex items-center gap-2">
+                    立即開始探索 <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-20 max-w-5xl mx-auto px-4 animate-float">
+            <div class="glass-card p-4 rounded-3xl overflow-hidden shadow-2xl relative group">
+                <img src="hero-bg.jpg" alt="課程主視覺"
+                    class="w-full h-auto rounded-2xl group-hover:scale-[1.02] transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: 課程說明 -->
+    <section id="course-intro" class="bg-white py-16 border-b">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-12 flex flex-col items-center gap-2">
+                課程說明
+                <span class="w-12 h-1 bg-orange-500 rounded-full"></span>
+            </h2>
+
+            <div class="space-y-6 text-slate-600 leading-relaxed text-base md:text-lg">
+                <!-- 故事引言 -->
+                <div class="bg-slate-50 p-8 md:p-10 rounded-3xl border-l-8 border-orange-500 italic mb-12 shadow-sm relative mt-8">
+                    <i class="fas fa-quote-left absolute -top-6 left-6 text-5xl text-orange-200/50"></i>
+                    <p class="relative z-10">我有次進公司看到同事在用上古時代的 "Visio" 繪製交互功能流程圖。我問他畫了多久，他說很久 (講的時候還無意識的搖頭)，而且畫了 5
+                        個版本。我當下看到真的傻眼，我叫他改用 <span class="text-orange-600 font-bold">Nano Banana Pro</span>
+                        重畫一次，他們還沒嘗試，就直接問我說：「但是那個畫出來的圖不能改耶！」我直接回：「誰說的？」就在我的指導之下，讓他親手用 Gemini 生圖，就在他們親眼看到成果後，所有小伙伴們都驚呆了！😲
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <p>我相信已經有許多資訊工作者開始嘗試用 AI 產生圖表，但實際成果往往不穩定：<span
+                            class="text-slate-900 font-medium">風格無法一致、結構容易崩壞、文字錯亂</span>，甚至生成內容與原始資訊脫鉤。問題不在工具，而在對 AI
+                        生圖本質的理解完全錯位。</p>
+
+                    <p>許多人以為只要「下對提示詞」，AI
+                        就能自動產出可用的圖表，結果卻陷入反覆嘗試、反覆修正、反覆重來的惡性循環。時間被浪費在微調視覺，而不是思考資訊本身。這正是資訊工作者最昂貴、卻最常被忽略的隱性成本。</p>
+
+                    <p>資訊圖表並不是「畫圖」，而是<span class="text-[#1e88e5] font-bold">「將結構化資訊轉譯為視覺系統」</span>。只要結構不清楚、邏輯未定型，任何 AI
+                        生圖模型都只能猜測你的意圖，幻覺與失真是必然結果。若仍以設計工具思維或提示詞技巧切入，只會不斷踩中不可控的陷阱，卻誤以為是自己「還不夠會用 AI」。</p>
+
+                    <div class="bg-orange-50 p-8 rounded-2xl border border-orange-100 my-10">
+                        <h3 class="font-bold text-orange-800 mb-4 text-xl flex items-center gap-2">
+                            <i class="fas fa-fire-alt"></i> 本課程的核心
+                        </h3>
+                        <p class="text-orange-900/80 leading-relaxed">
+                            不是教你怎麼跟 AI 溝通，而是先重建你<span
+                                class="underline decoration-orange-300 decoration-2 underline-offset-4">「如何表達資訊」</span>的方式。從
+                            Nano Banana Pro 的底層邏輯出發，系統性拆解 AI 圖表生成的運作模型，清楚說明 Gemini 3 Pro Image
+                            類模型如何理解結構、層級、風格與版面，並指出哪些條件一旦缺失，結果必然失敗。
+                        </p>
+                    </div>
+
+                    <p>課程將帶你建立一套<span
+                            class="text-slate-900 font-bold">工程化的生成流程</span>：每一步都有目的、每一個輸入都有意義、每一次產出都可預期。這不僅讓你能穩定生成圖表，更重要的是，讓圖表成為可維護、可重製、可在團隊中複製的工作產物，而非一次性的視覺消耗品。
+                    </p>
+
+                    <div class="py-6 px-6 bg-slate-50 border-l-4 border-slate-300 my-10 font-medium text-slate-700">
+                        如果你的工作需要產出流程圖、架構圖、需求圖、時序圖、簡報圖表或專業文件，那麼學會「正確地用 AI 生成圖表」已不再是加分技能，而是避免效率崩盤的基本能力。
+                    </div>
+
+                    <div class="text-center pt-8">
+                        <p class="text-2xl font-bold text-slate-800 border-t border-slate-100 pt-10">
+                            這不是一堂設計課，也不是提示詞表演，更不是炫技示範。
+                        </p>
+                        <p class="text-xl text-[#f97316] font-bold mt-4">
+                            這是一堂專為資訊工作者打造的「圖表生產力重構課」
+                        </p>
+                        <p class="text-slate-500 mt-2">目標只有一個：讓你徹底掌握 AI 圖表生成的可控性，從此不再被工具牽著走。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 課程特色 -->
+    <section class="bg-slate-50 py-20 border-b">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2
+                class="text-3xl font-bold text-center text-slate-800 mb-16 flex flex-col items-center gap-2 text-balance">
+                課程特色
+                <span class="w-12 h-1 bg-blue-500 rounded-full"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 特色 1 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-cogs text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">工程化導向</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">以資訊圖表為核心產出，建立可重複、可維護、可預期結果的 AI 生圖流程</p>
+                </div>
+
+                <!-- 特色 2 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-orange-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">掌握底層邏輯</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">從模型運作與幻覺成因切入，而非停留在提示詞技巧層級</p>
+                </div>
+
+                <!-- 特色 3 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-green-50 text-green-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-sitemap text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">結構驅動生成</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">示範如何以結構化描述穩定轉譯為視覺，而非反覆試誤生圖</p>
+                </div>
+
+                <!-- 特色 4 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-palette text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">風格一致性控制</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">系統性說明風格穩定的決定要素，適用於系列圖表與專業文件</p>
+                </div>
+
+                <!-- 特色 5 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-indigo-50 text-indigo-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">實務場景導向</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">全面涵蓋 PM、工程、架構文件中最常見的圖表類型</p>
+                </div>
+
+                <!-- 特色 6 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-pink-50 text-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-pink-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-gift text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">提示詞大全</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">本課程將附贈上百條經過驗證的 Nano Banana Pro 提示詞大禮包</p>
+                </div>
+
+                <!-- 特色 7 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-red-50 text-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-exclamation-circle text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">邊界清楚</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">明確指出 AI 不適合直接生成的圖表類型，避免錯誤使用與時間浪費</p>
+                </div>
+
+                <!-- 特色 8 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-history text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">回放學習</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">90 天無限回看，幫助消化與反覆練習，強化學習效果</p>
+                </div>
+
+                <!-- 特色 9 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div
+                        class="w-14 h-14 bg-teal-50 text-teal-500 rounded-xl flex items-center justify-center mb-6 group-hover:bg-teal-500 group-hover:text-white transition duration-300 shadow-inner">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-3 text-xl">社群支持</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">專屬 Discord 頻道，提供學員交流與互動的地方</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 課程主題 -->
+    <section class="bg-white py-24 border-b">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-20 flex flex-col items-center gap-2">
+                課程主題
+                <span class="w-12 h-1 bg-orange-500 rounded-full"></span>
+            </h2>
+
+            <div class="space-y-16">
+                <!-- 主題 1 -->
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="sticky top-28">
+                            <h3 class="text-2xl font-bold text-slate-800 border-l-4 border-orange-500 pl-5 mb-4">核心邏輯與思考
+                            </h3>
+                            <p class="text-slate-400 text-sm">從底層運作模型出發，建立正確的 AI 生圖理解。</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <div class="bg-slate-50 rounded-2xl p-8">
+                            <h4 class="font-bold text-slate-700 mb-6 flex items-center gap-2 text-lg">瞭解 Nano Banana Pro
+                                的底層邏輯</h4>
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-check-circle text-orange-400 mt-1"></i><span>AI 幻覺的主要來源與成因</span>
+                                </li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-check-circle text-orange-400 mt-1"></i><span>為什麼 AI
+                                        生圖的本質不是畫圖</span></li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-check-circle text-orange-400 mt-1"></i><span>風格一致性的決定性因素</span>
+                                </li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-check-circle text-orange-400 mt-1"></i><span>Gemini 3 Pro Image
+                                        模型的運作特性</span></li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-check-circle text-orange-400 mt-1"></i><span>高品質圖像生成的核心觀念</span>
+                                </li>
+                            </ul>
+                            <div class="mt-8 pt-8 border-t border-slate-200">
+                                <h4 class="font-bold text-slate-700 mb-6 flex items-center gap-2 text-lg">資訊工作者的隱藏成本
+                                </h4>
+                                <ul class="space-y-4 text-slate-600">
+                                    <li class="flex items-start gap-3"><i
+                                            class="fas fa-check-circle text-orange-400 mt-1"></i><span>為什麼 Visio 與 PPT
+                                            是低效率選擇</span></li>
+                                    <li class="flex items-start gap-3"><i
+                                            class="fas fa-check-circle text-orange-400 mt-1"></i><span>設計資訊圖表的真實時間與維護成本</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主題 2 -->
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="sticky top-28">
+                            <h3 class="text-2xl font-bold text-slate-800 border-l-4 border-blue-500 pl-5 mb-4">工程化實戰技巧
+                            </h3>
+                            <p class="text-slate-400 text-sm">建立可控、可維護的標準生圖流程。</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <div class="bg-white border border-slate-100 shadow-sm rounded-2xl p-8">
+                            <h4 class="font-bold text-slate-700 mb-6 flex items-center gap-2 text-lg">生成資訊圖表的工程化技巧</h4>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-slate-600">
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-arrow-right text-blue-400 mt-1 text-xs"></i><span>AI 生圖 SOP
+                                        (標準作業流程)</span></li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-arrow-right text-blue-400 mt-1 text-xs"></i><span>結構化描述轉換為視覺的關鍵策略</span>
+                                </li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-arrow-right text-blue-400 mt-1 text-xs"></i><span>生成風格一致的資訊圖表</span>
+                                </li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-arrow-right text-blue-400 mt-1 text-xs"></i><span>避免文字錯亂的關鍵控制點</span>
+                                </li>
+                                <li class="flex items-start gap-3"><i
+                                        class="fas fa-arrow-right text-blue-400 mt-1 text-xs"></i><span>高效編修圖片中文字的三種實務方法</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主題 3 -->
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div class="sticky top-28">
+                            <h3 class="text-2xl font-bold text-slate-800 border-l-4 border-green-500 pl-5 mb-4">場景解決方案
+                            </h3>
+                            <p class="text-slate-400 text-sm">涵蓋 IT 工作中 90% 以上的專業繪圖需求。</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <div class="bg-slate-50 rounded-2xl p-8">
+                            <h4 class="font-bold text-slate-700 mb-6 flex items-center gap-2 text-lg">各類資訊圖表與實務場景</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i
+                                            class="fas fa-layer-group text-green-500"></i> 各類資訊圖表生圖示範</h5>
+                                    <ul class="space-y-3 text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="text-orange-400">•</span> 系統架構圖、C4、網路拓樸圖</li>
+                                        <li class="flex items-start gap-2"><span class="text-orange-400">•</span> 流程圖、時序圖、類別圖、狀態圖、ER 圖</li>
+                                        <li class="flex items-start gap-2"><span class="text-orange-400">•</span> 使用者旅程圖、需求圖、時間軸、象限圖</li>
+                                        <li class="flex items-start gap-2"><span class="text-orange-400">•</span> 雷達圖、折線圖、直方圖</li>
+                                        <li class="flex items-start gap-2 text-red-500 font-medium mt-4"><i class="fas fa-exclamation-triangle mt-1"></i> 理解不適合直接文字生圖的圖表類型</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i
+                                            class="fas fa-check-double text-green-500"></i> 九大實務應用場景</h5>
+                                    <ul class="space-y-3 text-slate-600">
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 系統架構概念圖與跨角色溝通視覺化 (工程／產品／商務共用)</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 中小尺寸視覺元件快速生成 (Icon、Illustration、UI 素材)</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 軟體 IT 專業文件生成 (SA／SD／PG／PM)</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 產生低擬真結構線稿 (Wireframe)</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 聰明製作網頁雛形 (Prototype)</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> Mermaid 與 Draw.io 風格轉化</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 簡報圖表生成與後續文字編修</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 原始碼分析並生成呼叫時序圖</li>
+                                        <li class="flex items-start gap-2"><span class="text-blue-500">•</span> 專業履歷視覺化</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 追加主題分區 -->
+                <div class="pt-10 border-t border-slate-100">
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- 追加主題 1 -->
+                        <div
+                            class="bg-[#fffbeb] border border-amber-100 rounded-3xl p-8 relative group hover:shadow-lg transition-shadow flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/3">
+                                <div class="inline-block bg-[#f59e0b] text-white text-[10px] font-black px-3 py-1 rounded-full mb-4 uppercase tracking-tighter shadow-sm animate-pulse">🚩 追加主題一</div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-4 leading-tight">使用 Gemini CLI<br>批次生圖技巧</h4>
+                                <div class="inline-flex items-center gap-2 text-[#f59e0b] text-sm font-bold mt-2">
+                                    <i class="fas fa-play-circle animate-spin-slow"></i> 已授課完畢，影片已上架
+                                </div>
+                            </div>
+                            <div class="md:w-2/3">
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">本單元已經在 2026/1/2 (五) 授課完畢，影片已經上架。</p>
+                                <p class="text-slate-600 text-sm leading-relaxed">主要將和各位學員分享如何運用 Gemini CLI 結合 Nano Banana MCP，實現自動化批次建立圖片。只要你需要，隨時都能產生所需圖片，無須受限於 Gemini 網站，不僅可建立無浮水印的高品質圖片，更能簡易 "Vibe coding" 自動化腳本，協助你快速生成各種精美圖片與資訊圖表！</p>
+                            </div>
+                        </div>
+
+                        <!-- 追加主題 2 -->
+                        <div
+                            class="bg-[#f0f9ff] border border-blue-100 rounded-3xl p-8 relative group hover:shadow-lg transition-shadow flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/3">
+                                <div class="inline-block bg-[#3b82f6] text-white text-[10px] font-black px-3 py-1 rounded-full mb-4 uppercase tracking-tighter shadow-sm">🚩 追加主題二</div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-4 leading-tight">精準掌握 GPT-Image-1.5<br>生圖技巧</h4>
+                                <div class="inline-flex items-center gap-2 text-[#3b82f6] text-sm font-bold mt-2">
+                                    <i class="fas fa-play-circle"></i> 已授課完畢，影片已上架
+                                </div>
+                            </div>
+                            <div class="md:w-2/3">
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">本單元已經在 2026/1/21 (三) 授課完畢，影片已經上架。</p>
+                                <p class="text-slate-600 text-sm leading-relaxed">主要將和各位學員分享如何運用 OpenAI 最新的 GPT-Image-1.5 模型來進行精準生圖，我將會分享如何在適用於「資訊圖表」的應用場景，也會分享該模型的主要缺陷，幫助各位在簡報製作與資訊傳達領域更上一層樓！</p>
+                            </div>
+                        </div>
+
+                        <!-- 追加主題 3 -->
+                        <div
+                            class="bg-[#fdf2f2] border border-red-100 rounded-3xl p-8 relative group hover:shadow-lg transition-shadow flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/3">
+                                <div class="inline-block bg-[#ef4444] text-white text-[10px] font-black px-3 py-1 rounded-full mb-4 uppercase tracking-tighter shadow-sm">🚩 追加主題三</div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-4 leading-tight">使用 NBP 提示詞填空器<br>打造絕佳的個人提示庫</h4>
+                                <div class="inline-flex items-center gap-2 text-[#ef4444] text-sm font-bold mt-2">
+                                    <i class="fas fa-play-circle"></i> 已授課完畢，影片已上架
+                                </div>
+                            </div>
+                            <div class="md:w-2/3">
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">本單元已經在 2026/1/23 (五) 授課完畢，影片已經上架。</p>
+                                <p class="text-slate-600 text-sm leading-relaxed">主要將和各位學員分享如何運用本課程附贈的大禮包 NBP 提示詞填空器 來管理個人化的 AI 提示詞。本次直播還補充了 ChatGPT 萬能工具箱的進階用法，非常值得學習喔！👍</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 適合對象 & 預期效益 -->
+    <section class="bg-[#0f172a] py-24 text-white overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+
+                <!-- 適合對象 -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
+                        <span class="w-2 h-10 bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.5)]"></span>
+                        適合對象
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">軟體工程師、系統分析師、系統架構師</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">產品經理、專案經理、技術主管</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">QA 工程師、測試工程師</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">網站企劃、SEO 工程師、業務</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">經常需要產出架構圖、流程圖、說明文件者</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">想降低圖表製作與維護成本的資訊工作者</span>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 transition-colors">
+                            <i class="fas fa-user-check text-orange-400 mt-1"></i>
+                            <span class="text-slate-300 text-sm font-medium">不以設計為本業，但需要大量圖表輸出者</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 預期效益 -->
+                <div class="mt-16 lg:mt-0">
+                    <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
+                        <span class="w-2 h-10 bg-blue-500 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.5)]"></span>
+                        預期效益
+                    </h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <div
+                        class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800/80 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-blue-500/20 transition-all">
+                        </div>
+                        <h3 class="text-lg font-bold text-blue-400 mb-2 flex items-center gap-2">
+                            <i class="fas fa-rocket group-hover:scale-110 transition-transform"></i> 極速生產力
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">不再與排版工具搏鬥，將製圖時間從幾小時縮短至幾分鐘，讓您專注於邏輯與架構設計。</p>
+                    </div>
+                    <div
+                        class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800/80 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-blue-500/20 transition-all">
+                        </div>
+                        <h3 class="text-lg font-bold text-blue-400 mb-2 flex items-center gap-2">
+                            <i class="fas fa-layer-group group-hover:scale-110 transition-transform"></i> 結構化轉譯能力
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">學會如何將複雜的系統流程、架構與互動，精準轉化為 AI
+                            能夠理解的結構化提示詞，穩定產出高品質圖表。</p>
+                    </div>
+                    <div
+                        class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 hover:bg-slate-800/80 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-blue-500/20 transition-all">
+                        </div>
+                        <h3 class="text-lg font-bold text-blue-400 mb-2 flex items-center gap-2">
+                            <i class="fas fa-palette group-hover:scale-110 transition-transform"></i> 專業視覺呈現
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            輕鬆駕馭不同風格的圖表輸出，無論是商業簡報、技術文件還是開發手冊，都能保持高度一致的專業感，這就是您的理想！😊</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Section: 給學員的話：資源儀表板樣式 -->
+    <section class="py-24 bg-slate-50 relative">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <!-- 預留頂部漸層條 -->
+                <div class="h-2 w-full bg-gradient-to-r from-orange-400 via-amber-400 to-blue-500"></div>
+
+                <div class="p-8 md:p-10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                        <div>
+                            <h2 class="text-3xl font-black text-slate-800 flex items-center gap-3">
+                                <span
+                                    class="bg-slate-900 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 shrink-0"><i
+                                        class="fas fa-gift"></i></span>
+                                給學員的話
+                            </h2>
+                            <p class="text-slate-400 mt-2 font-medium">學習前的資源整備與必備神器</p>
+                        </div>
+
+                        <!-- 課前注意事項：轉化為動態警告條樣式 -->
+                        <div
+                            class="bg-orange-50 border border-orange-100 p-4 rounded-2xl flex items-center gap-4 max-w-md">
+                            <div
+                                class="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center shrink-0 animate-pulse">
+                                <i class="fas fa-exclamation"></i>
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-orange-800">學員課前注意事項</p>
+                                <p class="text-orange-700/80">這裡有一些工具的安裝說明: <a href="https://nbp-1.gh.miniasp.com/"
+                                        target="_blank"
+                                        class="underline font-black hover:text-orange-600 transition break-all">https://nbp-1.gh.miniasp.com/</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 卡片 1: 提示詞工具 -->
+                        <div
+                            class="bg-slate-50 rounded-3xl p-6 border border-slate-100 hover:bg-white hover:shadow-2xl hover:-translate-y-1 transition duration-500 group">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition duration-500">
+                                    <i class="fas fa-wrench text-xl"></i>
+                                </div>
+                                <h3 class="font-black text-slate-800 text-lg">🔧 工具分享</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <a href="https://learn.duotify.com/user/webapps/prompt-gen/" target="_blank"
+                                    class="block p-4 bg-white rounded-2xl border border-slate-100 hover:border-blue-400 transition-colors group/link">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-bold text-slate-700 group-hover/link:text-blue-600">Nano Banana Pro 提示詞產生器</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 leading-relaxed mt-2">本次課程大大禮包，超級實用的 Nano Banana Pro 提示詞產生器，讓你發揮無限創意！🎁</p>
+                                </a>
+                                <a href="https://learn.duotify.com/user/webapps/prompt-fill/" target="_blank"
+                                    class="block p-4 bg-white rounded-2xl border border-slate-100 hover:border-blue-400 transition-colors group/link">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="font-bold text-slate-700 group-hover/link:text-blue-600">Nano Banana Pro 提示詞填空器</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 leading-relaxed mt-2">本次課程大禮包，超級實用的提示詞管理工具，完全使用前端技術，完整提示詞也可匯出與匯入。</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 2: 水印與腳本 -->
+                        <div
+                            class="bg-slate-50 rounded-3xl p-6 border border-slate-100 hover:bg-white hover:shadow-2xl hover:-translate-y-1 transition duration-500 group">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition duration-500">
+                                    <i class="fas fa-eraser text-xl"></i>
+                                </div>
+                                <h3 class="font-black text-slate-800 text-lg">無印良品與除印大師</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <a href="https://gwr.gh.miniasp.com/" target="_blank"
+                                    class="block p-4 bg-white rounded-2xl border border-slate-100 hover:border-amber-400 transition-colors group/link text-center mb-4">
+                                    <p class="font-bold text-slate-700 group-hover/link:text-amber-600 mb-2">Gemini 🍌
+                                        無"印"良品</p>
+                                    <p class="text-sm text-slate-500">不賣生活用品，只送你乾淨作品：Gemini 專用除水印工具！😄</p>
+                                </a>
+                                <div class="p-4 bg-amber-50/50 rounded-2xl border border-amber-100">
+                                    <p class="text-sm text-amber-800 leading-relaxed">
+                                        我還有附贈一套 <strong class="font-black underline mx-1 leading-loose"><a href="https://www.tampermonkey.net/" target="_blank">Tampermonkey</a></strong> 的 <strong class="font-black underline mx-1 leading-loose"><a href="https://github.com/doggy8088/TampermonkeyUserscripts/raw/main/src/NoWatermarkForNanoBananaPro.user.js" target="_blank">使用者腳本</a></strong>，可以「全自動」的清除你在 Gemini 網站生圖的浮水印，強烈建議安裝！🔥
+                                    </p>
+                                    <div class="mt-3 p-3 bg-white/60 rounded-xl text-xs text-amber-600 italic">
+                                        訂閱 Google AI Pro 之後，每天都能生成約 100 張含有「浮水印」的 Nano Banana Pro 圖片，如果不想要浮水印就要到 Felo 訂閱或到 Google AI Studio 綁定信用卡才能透過 Gemini API 生出無浮水印的圖片！✊
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 3: CLI 與 進階工具 (跨兩欄) -->
+                        <div
+                            class="md:col-span-2 bg-slate-900 rounded-3xl p-8 text-white relative overflow-hidden group">
+                            <!-- 裝飾用背景 -->
+                            <div
+                                class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20">
+                            </div>
+
+                            <div class="relative z-10 flex flex-col lg:flex-row gap-10">
+                                <div class="lg:w-1/2">
+                                    <div class="flex items-center gap-4 mb-6">
+                                        <div
+                                            class="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-terminal text-xl"></i>
+                                        </div>
+                                        <h3 class="font-black text-xl">工程化進階工具</h3>
+                                    </div>
+
+                                    <div class="space-y-8">
+                                        <div class="space-y-3">
+                                            <p class="text-base font-bold text-blue-300 flex items-center gap-2">
+                                                <i class="fas fa-microchip"></i> 可以生成 4K 圖像的 Nano Banana Pro MCP
+                                            </p>
+                                            <p class="text-sm text-slate-300 leading-relaxed">我做了一個可以生成 Nano Banana Pro 4K 圖像的 MCP 伺服器，拿 Google 官方版來改的，因為官方版不支持生成 4K 圖，最多只有 2K，而且還有 Bug 沒修，我全部都修掉了，可以穩定出圖！ 🤘</p>
+                                            <p class="text-sm text-slate-300 leading-relaxed">基本上，一個命令就可以安裝到 Gemini CLI 立即使用：</p>
+                                            <code
+                                                class="block p-3 bg-white/5 border border-white/10 rounded-xl font-mono text-sm text-orange-300">gemini extensions install https://github.com/doggy8088/nanobanana</code>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <p class="text-base font-bold text-green-300 flex items-center gap-2">
+                                                <i class="fas fa-file-pdf"></i> 批次轉檔的命令列工具: @willh/pdf-to-images
+                                            </p>
+                                            <p class="text-sm text-slate-300 leading-relaxed">我寫了一個命令列工具，可以讀入一份 PDF 文件，然後將每一頁轉成高品質的 PNG 圖檔，應用場景非常的多，來上課的人就知道了，我有很多大膽的想法！😄👍</p>
+                                            <code
+                                                class="block p-3 bg-white/5 border border-white/10 rounded-xl font-mono text-sm text-orange-300">npx -y @willh/pdf-to-images -i sample.pdf</code>
+                                            <div class="flex flex-wrap gap-4 pt-2">
+                                                <a href="https://github.com/doggy8088/pdf-to-images" target="_blank" class="text-sm text-blue-300 hover:text-blue-200 underline">開放源碼: https://github.com/doggy8088/pdf-to-images</a>
+                                                <a href="https://www.npmjs.com/package/@willh/pdf-to-images" target="_blank" class="text-sm text-blue-300 hover:text-blue-200 underline">套件下載: https://www.npmjs.com/package/@willh/pdf-to-images</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="lg:w-1/2 flex flex-col justify-between">
+                                    <div class="space-y-4">
+                                        <h4
+                                            class="text-base font-bold text-slate-300 uppercase tracking-widest border-b border-white/10 pb-2">
+                                            其他推薦工具</h4>
+                                        <a href="https://chromewebstore.google.com/detail/chatgpt-%E8%90%AC%E8%83%BD%E5%B7%A5%E5%85%B7%E7%AE%B1/fmijcafgekkphdijpclfgnjhchmiokgp?authuser=0&hl=zh-TW"
+                                            target="_blank"
+                                            class="block p-5 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition group/item">
+                                            <p class="font-bold text-base group-hover/item:text-blue-400 transition-colors mb-2">
+                                                ChatGPT 萬能工具箱</p>
+                                            <p class="text-sm text-slate-300">支援 Gemini 網站，可以自動化輸入提示詞與自動送出提示詞，還能自動從剪貼簿「貼圖」。</p>
+                                        </a>
+                                        <a href="https://learn.duotify.com/user/webapps/image-creator/" target="_blank"
+                                            class="block p-5 bg-orange-500/10 rounded-2xl border border-orange-500/20 hover:bg-orange-500/20 transition group/item">
+                                            <p class="font-bold text-base text-orange-400 mb-2">多奇生圖工坊</p>
+                                            <p class="text-sm text-slate-300">強大的綜合型生圖工具，支援 OpenAI 與 Azure OpenAI 的 GPT-Image-1.5 模型、Google 的 gemini-3-pro-image-preview 模型，還支援整合 ChatGPT 與 Gemini 網站自動生圖，是好物啊，同學們！🎁</p>
+                                        </a>
+                                    </div>
+
+                                    <!-- Discord 入口小卡 -->
+                                    <div class="mt-8 pt-8 border-t border-white/10 flex items-center justify-between">
+                                        <p class="text-xs text-slate-400 italic">有任何問題？歡迎在 Discord 頻道許願喔！</p>
+                                        <i class="fab fa-discord text-2xl text-[#5865F2] animate-bounce"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ChatGPT 萬能工具箱進階參數 -->
+                            <div class="mt-8 pt-6 border-t border-white/10">
+                                <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
+                                    <p class="text-base font-bold text-orange-300 mb-4 flex items-center gap-2">
+                                        <i class="fas fa-lightbulb text-amber-400"></i> ChatGPT 萬能工具箱進階功能
+                                    </p>
+                                    <p class="text-sm text-slate-200 mb-4 leading-relaxed">我最近增加一個新功能，可以傳入 <code class="bg-black/40 px-1.5 py-0.5 rounded font-mono text-orange-200">tool=image</code> 參數，完成「全自動生圖」的理想！😊</p>
+                                    
+                                    <div class="space-y-4 font-mono text-xs">
+                                        <div>
+                                            <p class="text-slate-400 mb-2 font-sans">範例：</p>
+                                            <a href="https://gemini.google.com/app#tool=image" target="_blank" class="block bg-black/40 text-blue-300 p-2.5 rounded hover:bg-black/60 transition break-all">https://gemini.google.com/app#tool=image</a>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 mb-2 font-sans">加入 <code class="text-orange-200">pasteImage=1</code> 參數，就會自動貼上你在剪貼簿中的圖片：</p>
+                                            <a href="https://gemini.google.com/app#tool=image&pasteImage=1" target="_blank" class="block bg-black/40 text-blue-300 p-2.5 rounded hover:bg-black/60 transition break-all">https://gemini.google.com/app#tool=image&pasteImage=1</a>
+                                        </div>
+                                        <div>
+                                            <p class="text-slate-400 mb-2 font-sans">要自動送出提示詞，就用 <code class="text-orange-200">autoSubmit=true</code> 即可：</p>
+                                            <a href="http://gemini.google.com/app#autoSubmit=true&tool=image&pasteImage=1&prompt=製作一張復古台灣明信片的圖片" target="_blank" class="block bg-black/40 text-blue-300 p-2.5 rounded hover:bg-black/60 transition break-all">http://gemini.google.com/app#autoSubmit=true&tool=image&pasteImage=1&prompt=製作一張復古台灣明信片的圖片</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 border-t border-slate-100 flex items-center justify-between px-8">
+                    <p class="text-sm text-slate-600 font-bold leading-relaxed">最後 別忘了加入我們的 Discord 社群，直接從課程頁面的右邊就有按鈕可以加入，裡面隨時可以提問或許願喔！😊</p>
+                    <i class="fas fa-arrow-right text-orange-400 animate-pulse hidden md:block text-lg"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 課程主體與側邊欄 -->
+    <main class="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-3 gap-10 items-start relative z-10">
+        
+        <!-- 左欄：觀看課程 -->
+        <div class="lg:col-span-2 relative z-10">
+            <section class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 font-sans relative">
+
+        <div class="flex justify-between items-end mb-4 border-b border-slate-200 pb-2">
+            <h2 class="text-2xl font-bold text-[#1e88e5] flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-[#f97316] inline-block rounded-sm"></span> 觀看課程
+            </h2>
+            <span class="text-slate-600 text-sm font-medium">總計 08:07:07</span>
+        </div>
+
+        <div class="space-y-4">
+
+            <!-- 單元 1: Nano Banana Pro 錦囊妙計 -->
+            <div class="course-bg rounded-xl p-5 shadow-sm border border-orange-50/50">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-3 text-slate-800 font-medium">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#1e88e5]"></div>
+                        Nano Banana Pro 錦囊妙計
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        03:38:41 <i class="fas fa-chevron-up text-[#1e88e5]"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pl-5">
+                    <!-- 影片 1/2 -->
+                    <div class="border-b border-slate-200/50 pb-3">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 資訊圖表生成的工程化方法 1/2
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">02:14:04</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">開始</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:01:07</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Google
+                                        生圖模型脈絡：Imagen → Nano Banana Pro</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:04:03</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Nano
+                                        Banana Pro 介紹與提示詞入門</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:07:19</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表生成案例與基本
+                                        Prompt</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:10:40</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">風格控制：擬真、風格詞怎麼加</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:13:41</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表設計目的：傳達資訊</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:17:13</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">為何 Word /
+                                        PowerPoint / Visio 低效（動機）</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:20:56</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">風格移轉與一致性示範</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:24:55</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">提示詞收集迷思與方法論</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:28:47</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Gemini
+                                        操作與多模態工作流</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:39:04</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">QA：範例很漂亮但我生不出來</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:46:13</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">底層原理：注意力、幻覺、模型限制</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:55:58</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表的評估標準：正確性與可讀性</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:02:48</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">風格與成本：一致性/細節的取捨</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:06:36</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">注意力機制：Token
+                                        競爭與提示詞策略</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:10:37</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">例子：注意力戰爭如何稀釋風格</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:18:32</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Nano
+                                        Banana Pro 四大優勢</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:19:04</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">經緯度＋Google
+                                        Map：生成歷史場景</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:23:44</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">文字生成與一致性維護</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:26:05</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">工程化實作：用
+                                        Gemini API 生圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:31:17</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">連續提問：從結構到
+                                        Infographic</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:43:42</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">圖上改字/編輯示範（風格延續）</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:59:33</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">核心結論：一致性是交換</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">02:03:40</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊工作者的隱形成本與時間管理</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">02:11:20</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表維護成本拆解</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 影片 2/2 -->
+                    <div class="border-b border-slate-200/50 pb-3">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 資訊圖表生成的工程化方法 2/2
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">01:24:37</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">工程化技巧總覽：把意圖講清楚</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:01:18</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">QA：改字/OCR
+                                        與工具選擇</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:03:09</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">第一性原理：別用工程化解決不存在的問題</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:04:01</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表
+                                        SOP：分析→規劃→設計→驗證→出圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:09:47</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">結構化提示詞：把內容寫成
+                                        JSON</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:10:15</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">範例：用貓圖示範「細節填滿」的穩定生成</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:15:44</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">迭代優化：哪裡不像就補描述</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:21:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">換策略：直接點選圖片延伸風格一致性</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:23:38</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">改字兩條路：提示詞改字
+                                        vs 文字編輯</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:26:26</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">延伸應用：匯入程式碼/檔案，抽象化再做圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:32:49</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">文字清晰度限制：圖文分離與「能不能改」</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:39:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">模糊字處理：重生
+                                        vs 放大</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:40:18</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Upscale
+                                        放大解析度：不改比例</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:46:23</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">專業圖表展示：網路拓撲、流程、組織等</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:51:31</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">模型極限是成本：細節、層級、算力</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:51:50</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">應用場景總覽：提示詞示例與複刻方式</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:52:44</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Wireframe：會議當下快速產原型圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:53:42</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">DrawIO
+                                        流程：用 XML 重建與改圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:56:15</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">提示詞實戰：避免誤解、用英文強制生圖</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:03:14</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">方案與額度：Google
+                                        AI Pro、張數</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:04:44</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">平台比較：Felo
+                                        點數、2K/4K 建議</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:10:04</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">平台比較：Lovart
+                                        / Manus 成本拆解</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:13:22</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">核心心法：結構驅動，不迷信提示詞</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:14:56</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">大禮包：萬能工具箱＋提示詞範本</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:18:50</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">工具箱實操：Chrome
+                                        擴充一鍵帶入</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:22:57</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">收尾：資源分享與
+                                        Discord 提問</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 單元 2: 2026-01-02 直播 -->
+            <div class="course-bg rounded-xl p-5 shadow-sm border border-orange-50/50">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-3 text-slate-800 font-medium">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#1e88e5]"></div>
+                        2026-01-02 直播
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        01:41:02 <i class="fas fa-chevron-up text-[#1e88e5]"></i>
+                    </div>
+                </div>
+                <div class="space-y-3 pl-5">
+                    <div class="border-b border-slate-200/50 pb-3 last:border-0 last:pb-0">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 使用 Gemini CLI 批次生圖技巧
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">01:41:02</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">開始</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:02:43</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Gemini
+                                        CLI 操作與 MCP 概覽</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:07:39</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">高解析度與中文細節原理</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:09:43</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">提示詞產生器亮點</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:14:15</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">產生器實作示範</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:18:31</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">故事漫畫生成技巧</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:25:47</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">流程圖與圖表示範</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:29:45</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">修復合成與參考圖編輯</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:38:53</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Pattern
+                                        紋理與並行提醒</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:49:23</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Gemini
+                                        CLI Broker 安裝</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:00:43</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">成本比較與提示詞技巧</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:06:41</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">指令碼批次生圖教學</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:15:20</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">批次圖卡重生與並行加速</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:21:25</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">LINE貼圖示範與輸入</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:29:09</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">問答整理與課程收尾</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 單元 3: 2026-01-21 直播 -->
+            <div class="course-bg rounded-xl p-5 shadow-sm border border-orange-50/50">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-3 text-slate-800 font-medium">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#1e88e5]"></div>
+                        2026-01-21 直播
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        01:47:12 <i class="fas fa-chevron-up text-[#1e88e5]"></i>
+                    </div>
+                </div>
+                <div class="space-y-3 pl-5">
+                    <div class="border-b border-slate-200/50 pb-3 last:border-0 last:pb-0">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 精準掌握 GPT-Image-1.5 生圖技巧
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">01:47:12</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div
+                                class="mb-5 bg-slate-50 p-4 rounded text-sm text-slate-600 leading-relaxed border border-slate-100 italic">
+                                本課程以 GPT-Image-1.5 為主軸，先介紹在 ChatGPT 中的生圖入口、模型相較於 Gemini Nano Banana Pro 的強項與限制，並拆解費用結構與
+                                Token 成本概念；接著用「資訊圖表生圖」說明提示詞撰寫原則...
+                            </div>
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">開始</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:01:33</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">課程定位與模型介紹</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:03:12</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">GPT-Image-1.5
+                                        強項與限制</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:05:58</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">成本與Token計算</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:10:26</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">資訊圖表提示詞八大原則</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:12:18</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">多奇生圖工坊導覽</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:14:31</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">一次生多張與下載</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:18:47</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">連線設定與
+                                        JSON 提示</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:23:27</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">萬能工具箱追問按鈕</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:25:55</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">改圖實戰與逐步調整</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:33:21</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">組合技：英文生圖再翻中文</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:50:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">壓字技巧與中文解法</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:06:11</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">進階案例與策略總結</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:28:50</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">Debug
+                                        模式與自動化</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">01:39:13</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">QA
+                                        與課程收尾</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 單元 4: 2026-01-23 直播 -->
+            <div class="course-bg rounded-xl p-5 shadow-sm border border-orange-50/50">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-3 text-slate-800 font-medium">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[#1e88e5]"></div>
+                        2026-01-23 直播
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        01:00:10 <i class="fas fa-chevron-up text-[#1e88e5]"></i>
+                    </div>
+                </div>
+                <div class="space-y-3 pl-5">
+                    <!-- 影片: 使用 NBP 提示詞填空器... -->
+                    <div class="border-b border-slate-200/50 pb-3">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 使用 NBP 提示詞填空器打造絕佳提示庫
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">00:31:06</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div
+                                class="mb-5 bg-slate-50 p-4 rounded text-sm text-slate-600 leading-relaxed border border-slate-100 italic">
+                                介紹 Nano Banana Pro 課程附贈的提示詞填空器，從範本變數、編輯副本到詞庫設定流程...
+                            </div>
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">填空器介紹</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:02:13</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">首頁導覽</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:03:36</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">變數概念</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:05:03</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">一鍵生圖與模型選擇</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:11:04</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">詞庫設定與管理</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:15:57</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">分享上傳與圖床</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:21:53</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">備份與同步保存</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:27:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">開源部署說明</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 影片: 深入淺出 ChatGPT 萬能工具箱 -->
+                    <div class="border-b border-slate-200/50 pb-3 last:border-0 last:pb-0">
+                        <div class="flex justify-between items-center text-sm cursor-pointer hover:text-[#1e88e5] transition"
+                            onclick="toggleContent(this)">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-play text-xs"></i> 深入淺出 ChatGPT 萬能工具箱
+                            </div>
+                            <div class="flex items-center gap-3" onclick="event.stopPropagation()">
+                                <span class="text-slate-600 w-16 text-right video-duration">00:29:03</span>
+                                <input type="text" placeholder="輸入目前觀看時段"
+                                    class="watch-time-input w-36 px-2 py-1 text-xs border border-slate-300 rounded text-center focus:outline-none focus:border-[#1e88e5]">
+                                <span class="text-[#fbbf24] text-xs font-bold w-10 text-right percent-display">0%</span>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden mt-3 p-5 bg-white/80 rounded-lg shadow-inner border border-slate-100 video-content">
+                            <div
+                                class="mb-5 bg-slate-50 p-4 rounded text-sm text-slate-600 leading-relaxed border border-slate-100 italic">
+                                介紹 ChatGPT 萬能工具箱擴充套件，示範連結產生器、書籤列呼叫、搜尋捷徑等進階功能，並分享對 AI 趨勢與 vibe coding 的看法。
+                            </div>
+                            <div class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2 border-b pb-2">
+                                <i class="fas fa-list-ul text-[#1e88e5]"></i> 分段章節
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:00:00</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">工具箱介紹</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:02:37</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">連結產生器亮相</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:06:51</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">書籤列快速呼叫</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:08:57</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">設定搜尋捷徑</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:15:28</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">功能總結</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:22:12</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">SDD
+                                        觀點</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 hover:bg-orange-50 p-1.5 rounded transition group cursor-pointer">
+                                    <span
+                                        class="bg-slate-100 text-slate-500 group-hover:bg-orange-100 group-hover:text-orange-600 px-1.5 py-0.5 rounded font-mono text-xs mt-0.5 shrink-0 transition">00:27:42</span><span
+                                        class="text-sm text-slate-600 group-hover:text-slate-900 leading-snug">課程結語</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+            </section>
+        </div>
+
+        <!-- 右欄：側邊欄 -->
+        <div class="lg:col-span-1 space-y-6 sticky top-24">
+            <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="h-1.5 w-full bg-gradient-to-r from-orange-400 via-orange-300 to-blue-400"></div>
+                <div
+                    class="bg-gradient-to-r from-orange-50/40 to-blue-50/40 p-4 flex items-center justify-between border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="bg-orange-50 border border-orange-100 text-orange-400 w-8 h-8 rounded-lg flex items-center justify-center shadow-sm">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <span class="font-bold text-slate-800 text-lg tracking-wide">應用程式清單</span>
+                    </div>
+                    <span
+                        class="bg-white text-blue-500 border border-blue-100 font-bold px-3 py-0.5 rounded-full text-xs shadow-sm">3</span>
+                </div>
+                <div class="p-4 space-y-3">
+                    <div
+                        class="flex items-center justify-between p-3.5 border border-slate-100 rounded-xl hover:shadow-md transition bg-white group">
+                        <div class="flex items-center gap-3">
+                            <i
+                                class="fas fa-puzzle-piece text-[#84cc16] text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-slate-700">NBP 提示詞填空器</span>
+                        </div>
+                        <a href="https://learn.duotify.com/user/webapps/prompt-fill/" target="_blank"
+                            class="bg-[#3b82f6] hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-4 rounded-full flex items-center gap-1.5 transition transform hover:-translate-y-0.5">開啟
+                            <i class="fas fa-external-link-alt text-[10px]"></i></a>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3.5 border border-slate-100 rounded-xl hover:shadow-md transition bg-white group">
+                        <div class="flex items-center gap-3">
+                            <i
+                                class="fas fa-puzzle-piece text-[#84cc16] text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-slate-700">NBP 提示詞產生器</span>
+                        </div>
+                        <a href="https://learn.duotify.com/user/webapps/prompt-gen/" target="_blank"
+                            class="bg-[#3b82f6] hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-4 rounded-full flex items-center gap-1.5 transition transform hover:-translate-y-0.5">開啟
+                            <i class="fas fa-external-link-alt text-[10px]"></i></a>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3.5 border border-slate-100 rounded-xl hover:shadow-md transition bg-white group">
+                        <div class="flex items-center gap-3">
+                            <i
+                                class="fas fa-puzzle-piece text-[#84cc16] text-lg group-hover:scale-110 transition-transform"></i>
+                            <span class="font-bold text-slate-700">多奇生圖工坊</span>
+                        </div>
+                        <a href="https://learn.duotify.com/user/webapps/image-creator/" target="_blank"
+                            class="bg-[#3b82f6] hover:bg-blue-600 text-white text-xs font-bold py-1.5 px-4 rounded-full flex items-center gap-1.5 transition transform hover:-translate-y-0.5">開啟
+                            <i class="fas fa-external-link-alt text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discord 社群入口 -->
+            <div
+                class="bg-[#5865F2] rounded-xl shadow-lg p-6 text-white relative overflow-hidden group cursor-pointer transition transform hover:-translate-y-1">
+                <div
+                    class="absolute -right-4 -bottom-4 opacity-20 transform rotate-12 transition group-hover:scale-110">
+                    <i class="fab fa-discord text-8xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+                    <i class="fab fa-discord"></i> 加入 Discord 社群
+                </h3>
+                <p class="text-blue-100 text-sm mb-4 relative z-10">隨時提問、分享心得，或是向講師許願新功能！</p>
+                <a href="#"
+                    class="inline-block bg-white text-[#5865F2] font-bold py-2 px-6 rounded-lg text-sm shadow-md hover:bg-blue-50 transition relative z-10">
+                    立即加入
+                </a>
+            </div>
+        </div>
+        </main>
+
+        <!-- Section 4: 講者簡歷 -->
+        <section id="speaker" class="bg-white py-24 border-t relative z-30">
+            <div class="max-w-5xl mx-auto px-4">
+                <h2
+                    class="text-3xl font-bold mb-20 text-center tracking-widest text-slate-800 uppercase flex flex-col items-center gap-4">
+                    講者簡歷
+                    <span class="w-12 h-1 bg-orange-500 rounded-full"></span>
+                </h2>
+
+                <div class="flex flex-col lg:flex-row gap-16 items-start">
+
+                    <!-- 講師個人資訊卡 -->
+                    <div class="w-full lg:w-1/3">
+                        <div
+                            class="bg-slate-50 rounded-3xl p-8 text-center border border-slate-100 shadow-sm sticky top-28">
+                            <div class="mb-6 inline-block relative">
+                                <div
+                                    class="w-40 h-40 bg-white rounded-full flex items-center justify-center border-8 border-white shadow-xl overflow-hidden">
+                                    <i class="fas fa-user-astronaut text-7xl text-slate-200"></i>
+                                </div>
+                                <div
+                                    class="absolute -bottom-2 -right-2 bg-orange-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg border-4 border-slate-50">
+                                    <i class="fas fa-check text-sm"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Will 保哥</h3>
+                            <p class="text-orange-600 font-bold mb-8 text-sm tracking-wide">多奇數位創意有限公司<br>技術總監</p>
+
+                            <div class="flex justify-center gap-4 pt-6 border-t border-slate-200/60">
+                                <a href="https://blog.miniasp.com/" target="_blank"
+                                    class="w-11 h-11 bg-white text-slate-500 rounded-2xl flex items-center justify-center hover:bg-orange-500 hover:text-white transition duration-300 shadow-sm border border-slate-100 group"
+                                    title="部落格">
+                                    <i class="fas fa-globe text-lg"></i>
+                                </a>
+                                <a href="https://www.facebook.com/will.fans" target="_blank"
+                                    class="w-11 h-11 bg-white text-slate-500 rounded-2xl flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition duration-300 shadow-sm border border-slate-100 group"
+                                    title="粉絲頁">
+                                    <i class="fab fa-facebook-f text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 詳細資歷 -->
+                    <div class="w-full lg:w-2/3 space-y-12">
+
+                        <!-- 專業殊榮 -->
+                        <div class="group">
+                            <p class="font-black text-slate-900 mb-6 flex items-center gap-3 text-lg">
+                                <span class="w-1.5 h-6 bg-orange-500 rounded-full"></span> 專業殊榮與認定
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                                <div
+                                    class="flex items-start gap-3 bg-white p-2 rounded-lg transition hover:bg-orange-50/30">
+                                    <i class="fas fa-crown text-orange-400 mt-1"></i>
+                                    <span class="text-sm text-slate-600 leading-relaxed">2024 年獲選 ML/Gen AI <br><strong
+                                            class="text-slate-800">Google Developer Expert</strong></span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 bg-white p-2 rounded-lg transition hover:bg-orange-50/30">
+                                    <i class="fas fa-award text-blue-500 mt-1"></i>
+                                    <span class="text-sm text-slate-600 leading-relaxed">2019 年獲選 <br><strong
+                                            class="text-slate-800">Microsoft Regional Director (RD)</strong></span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 bg-white p-2 rounded-lg transition hover:bg-orange-50/30">
+                                    <i class="fas fa-star text-orange-400 mt-1"></i>
+                                    <span class="text-sm text-slate-600 leading-relaxed">2018 年榮獲 Angular/Web
+                                        <br><strong class="text-slate-800">Google Developer Expert</strong></span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 bg-white p-2 rounded-lg transition hover:bg-orange-50/30">
+                                    <i class="fas fa-medal text-slate-400 mt-1"></i>
+                                    <span class="text-sm text-slate-600 leading-relaxed">連續 <strong
+                                            class="text-slate-900 text-base">18</strong> 度當選 <br><strong
+                                            class="text-slate-800">Microsoft MVP</strong> (2008 ~)</span>
+                                </div>
+                                <div
+                                    class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-100 col-span-1 md:col-span-2 shadow-sm italic text-xs text-slate-500">
+                                    <i class="fas fa-itinerary text-amber-500 mt-1"></i>
+                                    <span>2013 年曾獲選第 6 屆 iT 邦幫忙鐵人賽【年度大獎】、【開發技術組年度鐵人】、【優選】三項殊榮。</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 技術實力 -->
+                        <div class="pt-10 border-t border-slate-100">
+                            <p class="font-black text-slate-900 mb-6 flex items-center gap-3 text-lg">
+                                <span class="w-1.5 h-6 bg-blue-500 rounded-full"></span> 核心技術與講師資歷
+                            </p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                熟悉 <span class="text-blue-600 font-medium">Angular、JavaScript、.NET、C#、ASP.NET
+                                    MVC、Go、Docker、Kubernetes</span> 等相關技術。擅長 <span
+                                    class="font-bold text-slate-800">DevOps</span> 與組織文化建立、軟體團隊建構與管理。
+                            </p>
+                            <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100/50">
+                                <p class="text-slate-500 text-xs leading-loose font-medium">
+                                    <i class="fas fa-microphone-lines mr-2 text-blue-400"></i>
+                                    曾擔任 Visual Studio 2010 上市發表會、MSDN 講座、TechDays Taiwan (2010~2015)、TechEd China (2011,
+                                    2013) 等大型技術研討會講師。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 著作 -->
+                        <div class="pt-10 border-t border-slate-100">
+                            <p class="font-black text-slate-900 mb-6 flex items-center gap-3 text-lg">
+                                <span class="w-1.5 h-6 bg-green-500 rounded-full"></span> 專業出版著作
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span
+                                    class="bg-white border border-green-100 text-green-700 text-xs px-4 py-2 rounded-full shadow-sm font-medium">《ASP.NET
+                                    MVC 2 開發實戰》</span>
+                                <span
+                                    class="bg-white border border-green-100 text-green-700 text-xs px-4 py-2 rounded-full shadow-sm font-medium">《Windows
+                                    Phone 開發實戰》</span>
+                                <span
+                                    class="bg-white border border-green-100 text-green-700 text-xs px-4 py-2 rounded-full shadow-sm font-medium">《ASP.NET
+                                    MVC 4 開發實戰》</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: 頁尾 -->
+        <footer class="bg-[#0f172a] py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-slate-400 text-sm mb-4">最後 別忘了加入我們的 Discord 社群，裡面隨時可以提問或許願喔！😊</p>
+                <div class="h-px w-16 bg-slate-700 mx-auto mb-6"></div>
+                <p class="text-slate-500 text-xs font-medium">© 2026 多奇數位創意有限公司 | 工程化生圖實務課程</p>
+            </div>
+        </footer>
+
+        <script>
+            function toggleContent(element) {
+                const contentDiv = element.nextElementSibling;
+                contentDiv.classList.toggle('hidden');
+            }
+
+            function timeToSeconds(timeStr) {
+                if (!timeStr) return 0;
+                const parts = timeStr.trim().split(':').map(Number);
+                if (parts.some(isNaN)) return 0;
+                if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                if (parts.length === 2) return parts[0] * 60 + parts[1];
+                return parts[0] || 0;
+            }
+
+            document.querySelectorAll('.watch-time-input').forEach(input => {
+                input.addEventListener('input', function () {
+                    const durationElement = this.previousElementSibling;
+                    const totalSeconds = timeToSeconds(durationElement.innerText);
+                    const watchedSeconds = timeToSeconds(this.value);
+                    let percent = (totalSeconds > 0 && watchedSeconds > 0) ? (watchedSeconds / totalSeconds) * 100 : 0;
+                    this.nextElementSibling.innerText = Math.round(Math.min(percent, 100)) + '%';
+                });
+            });
+        </script>
+</body>
+
+</html>
